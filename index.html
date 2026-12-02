@@ -1,41 +1,53 @@
 <!DOCTYPE html>
 <html>
+<head>
+  <title>Green Family Library</title>
+  <link rel="stylesheet" href="index.css">
+</head>
 <body>
-  <p id="v-indicator">4</p>
-  <label for="email">Enter your email:</label>
-  <input type="email" id="email" name="email">
-  <button onclick="sendEmail">Send confirmation email</button>
+
+<label for="genre">Select genre(s):</label><br>
+<select id="genre" name="genre">
+  <option>Action</option>
+  <option>Adventure</option>
+  <option>Comedy</option>
+  <option>Crime and Mystery</option>
+  <option>Fantasy</option>
+  <option>Historical</option>
+  <option>Horror</option>
+  <option>Romance</option>
+  <option>Satire</option>
+  <option>Science Fiction</option>
+  <option>Speculative</option>
+  <option>Thriller</option>
+</select><br>
+<button onclick="addGenre()">Add genre</button>
+<p>Genres:<p>
+<div id="tag-box"></div>
+<p id="test"></p>
+
 <script>
-  npm install nodemailer
-  const nodemailer = require('nodemailer');
-
-  const transporter = nodemailer.createTransport({
-    host: 'live.smtp.mailtrap.io',
-    port: 587,
-    secure: false,
-    auth: {
-      user: '1a2b3c4d5e6f7g',
-      pass: '1a2b3c4d5e6f7g',
-    }
-  });
-
-  const mailOptions = {
-    from: 'jamesandersongreen42@gmail.com',
-    to: 'isabelacgreen@email.com',
-    subject: 'Test Email',
-    text: 'It worked!'
+let genreTags = [];
+let dropdown = document.getElementById("genre");
+function addGenre() {
+  genreTags.push(dropdown.options[dropdown.selectedIndex].text);
+  renderTags();
+};
+function renderTags() {
+  const tags = document.getElementsByClassName("genre-tag");
+  const tagBox = document.getElementById("tag-box");
+  while(tags[0]) {
+    tags[0].remove();
   };
-  
-  function sendEmail() {
-    transporter.sendMail(mailOptions, function(error, info){
-      if (error) {
-        alert("An error occurred.");
-      } else {
-        alert("Success!");
-      }
-    });
+  for (let i = 0; i < genreTags.length; i++) {
+    const newTag = document.createElement("div");
+    newTag.className = "genre-tag";
+    newTag.id = genreTags[i];
+    newTag.textContent = genreTags[i];
+    tagBox.appendChild(newTag);
   };
-  
+};
 </script>
+
 </body>
 </html>
